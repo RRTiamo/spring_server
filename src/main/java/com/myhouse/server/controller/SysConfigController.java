@@ -57,6 +57,9 @@ public class SysConfigController {
         addMockConfig("page.home.welcomeText", "spring", "主页开屏大字文本（例如 spring）");
         addMockConfig("page.home.welcomeSubtitle", "此间主人", "开屏打字机底部的副标题文本");
         addMockConfig("page.home.heroBgUrl", "/assets/bg-video.mp4", "主页开屏顶端大图/视频背景 URL");
+        addMockConfig("deepseek.api-key", "", "DeepSeek API 密钥");
+        addMockConfig("deepseek.base-url", "https://ark.cn-beijing.volces.com/api/v3", "DeepSeek API 基础地址");
+        addMockConfig("deepseek.model-name", "deepseek-v3-2-251201", "DeepSeek 模型名称");
         addMockConfig("now.content.json", "{\n" +
                 "  \"location\": {\n" +
                 "    \"name\": \"中国 · 江苏南京\",\n" +
@@ -130,23 +133,39 @@ public class SysConfigController {
         mockConfigs.add(c);
     }
 
+    public static boolean isSensitiveKey(String key) {
+        if (key == null) return false;
+        String lower = key.toLowerCase();
+        return lower.contains("password") 
+                || lower.contains("secretkey") 
+                || lower.contains("api-key") 
+                || lower.contains("apikey");
+    }
+
     // Get config value helper method
     public String getConfigValue(String key, String defaultValue) {
+        String val = null;
         if (MyBatisPlusConfig.isDbAvailable() && sysConfigMapper != null) {
             try {
                 SysConfig cfg = sysConfigMapper.selectOne(new QueryWrapper<SysConfig>().eq("config_key", key));
                 if (cfg != null) {
-                    return cfg.getConfigValue();
+                    val = cfg.getConfigValue();
                 }
             } catch (Exception e) {
                 System.err.println("Query config failed: " + e.getMessage());
             }
         }
-        return mockConfigs.stream()
-                .filter(c -> key.equals(c.getConfigKey()))
-                .map(SysConfig::getConfigValue)
-                .findFirst()
-                .orElse(defaultValue);
+        if (val == null) {
+            val = mockConfigs.stream()
+                    .filter(c -> key.equals(c.getConfigKey()))
+                    .map(SysConfig::getConfigValue)
+                    .findFirst()
+                    .orElse(defaultValue);
+        }
+        if (val != null && isSensitiveKey(key)) {
+            val = com.myhouse.server.util.SecurityUtil.decrypt(val);
+        }
+        return val;
     }
 
     private void checkAndInsertConfig(String key, String defaultValue, String description) {
@@ -240,15 +259,44 @@ public class SysConfigController {
     // Get all system configs (needs authentication, route intercepted by SaTokenConfigure)
     @GetMapping("/list")
     public SaResult list() {
+        List<SysConfig> resList = new java.util.ArrayList<>();
         if (MyBatisPlusConfig.isDbAvailable() && sysConfigMapper != null) {
             try {
                 List<SysConfig> list = sysConfigMapper.selectList(null);
-                return SaResult.data(list);
+                for (SysConfig cfg : list) {
+                    SysConfig copy = new SysConfig();
+                    copy.setId(cfg.getId());
+                    copy.setConfigKey(cfg.getConfigKey());
+                    copy.setConfigValue(cfg.getConfigValue());
+                    copy.setDescription(cfg.getDescription());
+                    copy.setCreateTime(cfg.getCreateTime());
+                    copy.setUpdateTime(cfg.getUpdateTime());
+                    
+                    if (copy.getConfigKey() != null && isSensitiveKey(copy.getConfigKey())) {
+                        copy.setConfigValue(com.myhouse.server.util.SecurityUtil.decrypt(copy.getConfigValue()));
+                    }
+                    resList.add(copy);
+                }
+                return SaResult.data(resList);
             } catch (Exception e) {
                 System.err.println("Database config query failed, checking memory mock list. " + e.getMessage());
             }
         }
-        return SaResult.data(mockConfigs);
+        
+        for (SysConfig cfg : mockConfigs) {
+            SysConfig copy = new SysConfig();
+            copy.setConfigKey(cfg.getConfigKey());
+            copy.setConfigValue(cfg.getConfigValue());
+            copy.setDescription(cfg.getDescription());
+            copy.setCreateTime(cfg.getCreateTime());
+            copy.setUpdateTime(cfg.getUpdateTime());
+            
+            if (copy.getConfigKey() != null && isSensitiveKey(copy.getConfigKey())) {
+                copy.setConfigValue(com.myhouse.server.util.SecurityUtil.decrypt(copy.getConfigValue()));
+            }
+            resList.add(copy);
+        }
+        return SaResult.data(resList);
     }
 
     // Batch update configs (needs authentication)
@@ -258,10 +306,25 @@ public class SysConfigController {
             return SaResult.error("配置项列表不能为空");
         }
 
+        // 对传入的明文值在加密后保存
+        List<SysConfig> encryptedList = new java.util.ArrayList<>();
+        for (SysConfig cfg : configList) {
+            SysConfig encCfg = new SysConfig();
+            encCfg.setConfigKey(cfg.getConfigKey());
+            encCfg.setDescription(cfg.getDescription());
+            
+            String val = cfg.getConfigValue();
+            if (cfg.getConfigKey() != null && isSensitiveKey(cfg.getConfigKey())) {
+                val = com.myhouse.server.util.SecurityUtil.encrypt(val);
+            }
+            encCfg.setConfigValue(val);
+            encryptedList.add(encCfg);
+        }
+
         boolean dbSuccess = false;
         if (MyBatisPlusConfig.isDbAvailable() && sysConfigMapper != null) {
             try {
-                for (SysConfig cfg : configList) {
+                for (SysConfig cfg : encryptedList) {
                     if (cfg.getConfigKey() == null) continue;
                     SysConfig dbCfg = sysConfigMapper.selectOne(new QueryWrapper<SysConfig>().eq("config_key", cfg.getConfigKey()));
                     if (dbCfg != null) {
@@ -281,7 +344,7 @@ public class SysConfigController {
         }
 
         // Sync to memory list
-        for (SysConfig cfg : configList) {
+        for (SysConfig cfg : encryptedList) {
             if (cfg.getConfigKey() == null) continue;
             Optional<SysConfig> opt = mockConfigs.stream()
                     .filter(c -> cfg.getConfigKey().equals(c.getConfigKey()))

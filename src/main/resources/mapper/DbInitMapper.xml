@@ -136,7 +136,10 @@
         ('site.beian.icpUrl', 'https://beian.miit.gov.cn/', '工信部ICP备案跳转链接'),
         ('site.beian.police', '滇公网安备 53090202000123号', '公安联网备案号'),
         ('site.beian.policeUrl', 'http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=53090202000123', '公安联网备案跳转链接'),
-        ('site.access.passcode', '2026', '全站随笔及恋爱私密档案全局访问口令');
+        ('site.access.passcode', '2026', '全站随笔及恋爱私密档案全局访问口令'),
+        ('deepseek.api-key', '', 'DeepSeek API 密钥'),
+        ('deepseek.base-url', 'https://ark.cn-beijing.volces.com/api/v3', 'DeepSeek API 基础地址'),
+        ('deepseek.model-name', 'deepseek-v3-2-251201', 'DeepSeek 模型名称');
     </insert>
 
     <!-- 9. Create note table -->

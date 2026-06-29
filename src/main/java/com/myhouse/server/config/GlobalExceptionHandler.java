@@ -25,6 +25,12 @@ public class GlobalExceptionHandler {
         return SaResult.error(msg).setCode(401);
     }
 
+    @ExceptionHandler(org.springframework.web.servlet.resource.NoResourceFoundException.class)
+    public SaResult handlerNoResourceFoundException(org.springframework.web.servlet.resource.NoResourceFoundException nrfe) {
+        System.out.println("[Static Resource] Not found: " + nrfe.getResourcePath());
+        return SaResult.error("未找到指定的静态资源: " + nrfe.getResourcePath()).setCode(404);
+    }
+
     @ExceptionHandler(Exception.class)
     public SaResult handlerException(Exception e) {
         System.err.println("[Global Exception Handler] Caught runtime exception: " + e.getMessage());

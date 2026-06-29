@@ -477,14 +477,18 @@ public class BlogController {
             return SaResult.error("文章正文内容不能为空");
         }
 
-        if (deepseekApiKey == null || deepseekApiKey.trim().isEmpty()) {
+        String apiKey = sysConfigController != null ? sysConfigController.getConfigValue("deepseek.api-key", deepseekApiKey) : deepseekApiKey;
+        String baseUrl = sysConfigController != null ? sysConfigController.getConfigValue("deepseek.base-url", deepseekBaseUrl) : deepseekBaseUrl;
+        String modelName = sysConfigController != null ? sysConfigController.getConfigValue("deepseek.model-name", deepseekModelName) : deepseekModelName;
+
+        if (apiKey == null || apiKey.trim().isEmpty()) {
             return SaResult.error("DeepSeek API 密钥未配置，请联系管理员");
         }
 
         try {
             // 构建请求 payload
             Map<String, Object> requestBody = new HashMap<>();
-            requestBody.put("model", deepseekModelName);
+            requestBody.put("model", modelName);
             
             List<Map<String, String>> messages = new ArrayList<>();
             
@@ -511,9 +515,9 @@ public class BlogController {
 
             HttpClient client = HttpClient.newHttpClient();
             HttpRequest request = HttpRequest.newBuilder()
-                    .uri(URI.create(deepseekBaseUrl + "/chat/completions"))
+                    .uri(URI.create(baseUrl + "/chat/completions"))
                     .header("Content-Type", "application/json")
-                    .header("Authorization", "Bearer " + deepseekApiKey)
+                    .header("Authorization", "Bearer " + apiKey)
                     .POST(HttpRequest.BodyPublishers.ofString(jsonRequest))
                     .build();
 

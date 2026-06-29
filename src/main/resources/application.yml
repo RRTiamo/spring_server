@@ -14,9 +14,9 @@ spring:
   # MySQL Connection Configuration
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/my_house?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true&allowMultiQueries=true
-    username: root
-    password: root
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/my_house?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true&allowMultiQueries=true}
+    username: ${SPRING_DATASOURCE_USERNAME:root}
+    password: ${SPRING_DATASOURCE_PASSWORD:root}
     hikari:
       minimum-idle: 5
       maximum-pool-size: 15
@@ -56,12 +56,12 @@ upload:
   type: local # local or minio
   minio:
     endpoint: http://localhost:9000
-    access-key: minioadmin
-    secret-key: minioadmin
+    access-key: ${MINIO_ACCESS_KEY:minioadmin}
+    secret-key: ${MINIO_SECRET_KEY:minioadmin}
     bucket-name: my-house
 
 # Volcengine Ark DeepSeek API Configuration
 deepseek:
-  api-key: "5b643b1e-77e5-4918-87d2-1386b679d0bc"
-  base-url: "https://ark.cn-beijing.volces.com/api/v3"
-  model-name: "deepseek-v3-2-251201"
+  api-key: ${DEEPSEEK_API_KEY:}
+  base-url: ${DEEPSEEK_BASE_URL:https://ark.cn-beijing.volces.com/api/v3}
+  model-name: ${DEEPSEEK_MODEL_NAME:deepseek-v3-2-251201}
