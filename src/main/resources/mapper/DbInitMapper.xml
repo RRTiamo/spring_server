@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.myhouse.server.mapper.DbInitMapper">
+
+    <!-- 1. Drop old tables if they exist -->
+    <update id="dropOldTables">
+        DROP TABLE IF EXISTS blog, category, love_entry, gallery_photo, sys_config;
+    </update>
+
+    <!-- 2. Create category table -->
+    <update id="createCategoryTable">
+        CREATE TABLE category (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            name VARCHAR(100) NOT NULL,
+            slug VARCHAR(100) UNIQUE NOT NULL,
+            parent_id INT DEFAULT 0,
+            icon VARCHAR(100),
+            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+    </update>
+
+    <!-- 3. Create blog table -->
+    <update id="createBlogTable">
+        CREATE TABLE blog (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            slug VARCHAR(100) UNIQUE NOT NULL,
+            title VARCHAR(255) NOT NULL,
+            summary TEXT,
+            content TEXT,
+            category_id INT,
+            mood VARCHAR(50),
+            tags VARCHAR(255),
+            cover VARCHAR(255),
+            author VARCHAR(100),
+            visibility VARCHAR(20) DEFAULT 'public',
+            views INT DEFAULT 0,
+            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+    </update>
+
+    <!-- 4. Create love_entry table -->
+    <update id="createLoveEntryTable">
+        CREATE TABLE love_entry (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            slug VARCHAR(100) UNIQUE NOT NULL,
+            title VARCHAR(255) NOT NULL,
+            date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            location VARCHAR(255),
+            mood VARCHAR(50),
+            visibility VARCHAR(20) DEFAULT 'public',
+            cover VARCHAR(255),
+            content TEXT,
+            longitude DOUBLE,
+            latitude DOUBLE,
+            footprint_type VARCHAR(50) DEFAULT 'love',
+            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+    </update>
+ 
+    <!-- 5. Create gallery_photo table -->
+    <update id="createGalleryPhotoTable">
+        CREATE TABLE gallery_photo (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            slug VARCHAR(100) UNIQUE NOT NULL,
+            title VARCHAR(255) NOT NULL,
+            date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            camera VARCHAR(100),
+            lens VARCHAR(100),
+            film_stock VARCHAR(100),
+            settings VARCHAR(100),
+            location VARCHAR(255),
+            src VARCHAR(255) NOT NULL,
+            description TEXT,
+            type VARCHAR(20) DEFAULT 'image',
+            longitude DOUBLE,
+            latitude DOUBLE,
+            footprint_type VARCHAR(50) DEFAULT 'photo',
+            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+    </update>
+
+    <!-- 6. Create sys_config table -->
+    <update id="createSysConfigTable">
+        CREATE TABLE sys_config (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            config_key VARCHAR(100) UNIQUE NOT NULL,
+            config_value TEXT,
+            description VARCHAR(255),
+            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+    </update>
+
+    <!-- 7. Seeding default categories hierarchy -->
+    <insert id="insertDefaultCategories">
+        INSERT INTO category (id, name, slug, parent_id, icon) VALUES
+        (1, '恋爱', 'love', 0, 'i-mdi-heart-outline'),
+        (2, '代码', 'code', 0, 'i-mdi-code-tags'),
+        (3, '旅行', 'travel', 1, 'i-mdi-wallet-travel'),
+        (4, '日常', 'daily-love', 1, 'i-mdi-notebook-outline'),
+        (5, 'Vue', 'vue', 2, 'i-mdi-code-tags'),
+        (6, 'Spring Boot', 'spring-boot', 2, 'i-mdi-code-tags'),
+        (7, '思考', 'thoughts', 0, 'i-mdi-lightbulb-on-outline'),
+        (8, '碎碎念', 'fragments', 0, 'i-mdi-tag-outline');
+    </insert>
+
+    <!-- 8. Seeding default system configurations -->
+    <insert id="insertDefaultSysConfigs">
+        INSERT INTO sys_config (config_key, config_value, description) VALUES
+        ('storage.type', 'local', '存储方式: local, minio, qiniu'),
+        ('storage.minio.endpoint', 'http://localhost:9000', 'MinIO服务访问端点'),
+        ('storage.minio.accessKey', 'minioadmin', 'MinIO Access Key'),
+        ('storage.minio.secretKey', 'minioadmin', 'MinIO Secret Key'),
+        ('storage.minio.bucketName', 'my-house', 'MinIO 存储空间桶名'),
+        ('storage.qiniu.domain', 'http://your-qiniu-cdn.com/', '七牛云加速域名'),
+        ('storage.qiniu.accessKey', 'your-access-key', '七牛云 Access Key'),
+        ('storage.qiniu.secretKey', 'your-secret-key', '七牛云 Secret Key'),
+        ('storage.qiniu.bucketName', 'my-house', '七牛云 存储空间名'),
+        ('page.love.enable', 'true', '是否开启“恋爱纪实”页面及导航入口'),
+        ('page.letter.enable', 'true', '是否开启“岁月信件”页面及导航入口'),
+        ('page.now.enable', 'true', '是否开启“目前状态”页面及导航入口'),
+        ('page.about.enable', 'true', '是否开启“关于作者”页面及导航入口'),
+        ('page.pond.enable', 'true', '是否开启“鱼塘反馈”页面及导航入口'),
+        ('love.stats.startDate', '2023-05-20', '恋爱开始日期'),
+        ('love.stats.citiesCount', '5', '共同走过的城市数'),
+        ('love.stats.flightDistance', '12400', '共同飞行的公里数'),
+        ('love.stats.movieCount', '48', '一起看过的电影数'),
+        ('love.stats.mealCount', '99', '一起吃过的火锅/大餐数'),
+        ('site.beian.icp', '滇ICP备2025004561号-1', '工信部ICP备案号'),
+        ('site.beian.icpUrl', 'https://beian.miit.gov.cn/', '工信部ICP备案跳转链接'),
+        ('site.beian.police', '滇公网安备 53090202000123号', '公安联网备案号'),
+        ('site.beian.policeUrl', 'http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=53090202000123', '公安联网备案跳转链接'),
+        ('site.access.passcode', '2026', '全站随笔及恋爱私密档案全局访问口令');
+    </insert>
+
+    <!-- 9. Create note table -->
+    <update id="createNoteTable">
+        CREATE TABLE IF NOT EXISTS note (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            content TEXT NOT NULL,
+            mood VARCHAR(50),
+            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        );
+    </update>
+
+    <!-- 10. Upgrade note table to add mood -->
+    <update id="upgradeNoteTableMood">
+        ALTER TABLE note ADD COLUMN mood VARCHAR(50);
+    </update>
+
+    <!-- 11. Upgrade love_entry table to add longitude and latitude -->
+    <update id="upgradeLoveEntryTableCoordinates">
+        ALTER TABLE love_entry ADD COLUMN longitude DOUBLE, ADD COLUMN latitude DOUBLE;
+    </update>
+
+    <!-- 12. Upgrade gallery_photo table to add longitude and latitude -->
+    <update id="upgradeGalleryPhotoTableCoordinates">
+        ALTER TABLE gallery_photo ADD COLUMN longitude DOUBLE, ADD COLUMN latitude DOUBLE;
+    </update>
+
+    <!-- 13. Create love_bucket_item table -->
+    <update id="createLoveBucketItemTable">
+        CREATE TABLE IF NOT EXISTS love_bucket_item (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            title VARCHAR(255) NOT NULL,
+            completed TINYINT(1) DEFAULT 0,
+            completed_date VARCHAR(50),
+            cover VARCHAR(255),
+            thoughts TEXT,
+            category VARCHAR(50),
+            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        );
+    </update>
+
+    <!-- 14. Create love_time_capsule table -->
+    <update id="createLoveTimeCapsuleTable">
+        CREATE TABLE IF NOT EXISTS love_time_capsule (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            title VARCHAR(255) NOT NULL,
+            sender VARCHAR(50),
+            receiver VARCHAR(50),
+            write_date VARCHAR(50),
+            open_date VARCHAR(50),
+            content TEXT,
+            bypass_code VARCHAR(100),
+            prompt TEXT,
+            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        );
+    </update>
+
+    <!-- 15. Upgrade love_entry table to add footprint_type -->
+    <update id="upgradeLoveEntryTableFootprintType">
+        ALTER TABLE love_entry ADD COLUMN footprint_type VARCHAR(50) DEFAULT 'love';
+    </update>
+ 
+    <!-- 16. Upgrade gallery_photo table to add footprint_type -->
+    <update id="upgradeGalleryPhotoTableFootprintType">
+        ALTER TABLE gallery_photo ADD COLUMN footprint_type VARCHAR(50) DEFAULT 'photo';
+    </update>
+ 
+    <!-- 17. Create footprint_category table -->
+    <update id="createFootprintCategoryTable">
+        CREATE TABLE IF NOT EXISTS footprint_category (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            name VARCHAR(50) NOT NULL,
+            code VARCHAR(50) UNIQUE NOT NULL,
+            icon VARCHAR(50),
+            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        );
+    </update>
+ 
+    <!-- 18. Seed default footprint categories -->
+    <insert id="insertDefaultFootprintCategories">
+        INSERT INTO footprint_category (name, code, icon) VALUES
+        ('光影影像', 'photo', 'Camera'),
+        ('甜蜜瞬间', 'love', 'BookOpen');
+    </insert>
+ 
+    <!-- 19. Create achievement table -->
+    <update id="createAchievementTable">
+        CREATE TABLE IF NOT EXISTS achievement (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            title VARCHAR(255) NOT NULL,
+            description TEXT,
+            category VARCHAR(50) NOT NULL,
+            level VARCHAR(50) DEFAULT 'gold',
+            achieve_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            cover VARCHAR(255),
+            icon VARCHAR(50),
+            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        );
+    </update>
+
+    <!-- 20. Create achievement_meta table -->
+    <update id="createAchievementMetaTable">
+        CREATE TABLE IF NOT EXISTS achievement_meta (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            type VARCHAR(50) NOT NULL,
+            name VARCHAR(50) NOT NULL,
+            code VARCHAR(50) UNIQUE NOT NULL,
+            icon VARCHAR(50),
+            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        );
+    </update>
+
+    <!-- 21. Seed default achievement metas -->
+    <insert id="insertDefaultAchievementMetas">
+        INSERT INTO achievement_meta (type, name, code, icon) VALUES
+        ('category', '重大里程碑', 'milestone', 'i-mdi-trophy-outline'),
+        ('category', '生活纪实', 'life', 'i-mdi-notebook-outline'),
+        ('category', '日常善举', 'daily', 'i-mdi-heart-outline'),
+        ('level', '史诗 (Gold)', 'gold', 'i-mdi-medal-outline'),
+        ('level', '稀有 (Silver)', 'silver', 'i-mdi-medal-outline'),
+        ('level', '日常 (Bronze)', 'bronze', 'i-mdi-medal-outline');
+    </insert>
+
+    <!-- 22. Create pond_feedback table -->
+    <update id="createPondFeedbackTable">
+        CREATE TABLE IF NOT EXISTS pond_feedback (
+            id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
+            nickname VARCHAR(50) NOT NULL COMMENT '昵称',
+            avatar VARCHAR(500) DEFAULT NULL COMMENT '头像',
+            email VARCHAR(255) DEFAULT NULL COMMENT '邮箱',
+            website VARCHAR(255) DEFAULT NULL COMMENT '个人网站',
+            content TEXT NOT NULL COMMENT '评论或建议内容',
+            source VARCHAR(30) NOT NULL DEFAULT 'website' COMMENT '来源：website/github/email/manual/wechat',
+            category VARCHAR(30) NOT NULL DEFAULT 'comment' COMMENT '类型：comment/suggestion/bug/praise/idea/complaint',
+            status VARCHAR(30) NOT NULL DEFAULT 'pending' COMMENT '状态：pending/approved/rejected/adopted/done',
+            is_public TINYINT(1) NOT NULL DEFAULT 1 COMMENT '是否公开',
+            is_pinned TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否置顶',
+            is_featured TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否精选',
+            is_anonymous TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否匿名',
+            like_count INT NOT NULL DEFAULT 0 COMMENT '点赞数',
+            reply_count INT NOT NULL DEFAULT 0 COMMENT '回复数',
+            view_count INT NOT NULL DEFAULT 0 COMMENT '浏览数',
+            adopted TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否采纳',
+            adopted_note TEXT DEFAULT NULL COMMENT '采纳说明',
+            adopted_at DATETIME DEFAULT NULL COMMENT '采纳时间',
+            ip VARCHAR(45) DEFAULT NULL COMMENT 'IP地址',
+            user_agent TEXT DEFAULT NULL COMMENT '浏览器信息',
+            sort_order INT NOT NULL DEFAULT 0 COMMENT '排序值',
+            deleted TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否删除',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+            updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+            INDEX idx_status_public_deleted (status, is_public, deleted),
+            INDEX idx_category (category),
+            INDEX idx_created_at (created_at),
+            INDEX idx_pinned_sort (is_pinned, sort_order),
+            INDEX idx_adopted (adopted)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='鱼塘反馈表';
+    </update>
+
+    <!-- 23. Create pond_feedback_reply table -->
+    <update id="createPondFeedbackReplyTable">
+        CREATE TABLE IF NOT EXISTS pond_feedback_reply (
+            id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '回复ID',
+            feedback_id BIGINT NOT NULL COMMENT '鱼塘反馈ID',
+            parent_id BIGINT DEFAULT NULL COMMENT '父级回复ID',
+            nickname VARCHAR(50) NOT NULL COMMENT '回复人昵称',
+            avatar VARCHAR(500) DEFAULT NULL COMMENT '头像',
+            content TEXT NOT NULL COMMENT '回复内容',
+            is_admin TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否管理员回复',
+            is_public TINYINT(1) NOT NULL DEFAULT 1 COMMENT '是否公开',
+            ip VARCHAR(45) DEFAULT NULL COMMENT 'IP地址',
+            user_agent TEXT DEFAULT NULL COMMENT '浏览器信息',
+            deleted TINYINT(1) NOT NULL DEFAULT 0 COMMENT '是否删除',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+            updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+            CONSTRAINT fk_pond_reply_feedback FOREIGN KEY (feedback_id) REFERENCES pond_feedback(id) ON DELETE CASCADE,
+            INDEX idx_feedback_id (feedback_id),
+            INDEX idx_parent_id (parent_id),
+            INDEX idx_created_at (created_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='鱼塘回复表';
+    </update>
+
+    <!-- 24. Create pond_feedback_like table -->
+    <update id="createPondFeedbackLikeTable">
+        CREATE TABLE IF NOT EXISTS pond_feedback_like (
+            id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '点赞ID',
+            feedback_id BIGINT NOT NULL COMMENT '反馈ID',
+            ip VARCHAR(45) DEFAULT NULL COMMENT 'IP地址',
+            user_agent VARCHAR(500) DEFAULT NULL COMMENT '浏览器信息',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '点赞时间',
+            CONSTRAINT fk_pond_like_feedback FOREIGN KEY (feedback_id) REFERENCES pond_feedback(id) ON DELETE CASCADE,
+            UNIQUE KEY uk_feedback_ip (feedback_id, ip),
+            INDEX idx_feedback_id (feedback_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='鱼塘点赞表';
+    </update>
+
+    <!-- 25. Create pond_tag table -->
+    <update id="createPondTagTable">
+        CREATE TABLE IF NOT EXISTS pond_tag (
+            id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '标签ID',
+            name VARCHAR(50) NOT NULL COMMENT '标签名称',
+            color VARCHAR(20) DEFAULT NULL COMMENT '标签颜色',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+            UNIQUE KEY uk_name (name)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='鱼塘标签表';
+    </update>
+
+    <!-- 26. Create pond_feedback_tag table -->
+    <update id="createPondFeedbackTagTable">
+        CREATE TABLE IF NOT EXISTS pond_feedback_tag (
+            id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
+            feedback_id BIGINT NOT NULL COMMENT '反馈ID',
+            tag_id BIGINT NOT NULL COMMENT '标签ID',
+            CONSTRAINT fk_pond_feedback_tag_feedback FOREIGN KEY (feedback_id) REFERENCES pond_feedback(id) ON DELETE CASCADE,
+            CONSTRAINT fk_pond_feedback_tag_tag FOREIGN KEY (tag_id) REFERENCES pond_tag(id) ON DELETE CASCADE,
+            UNIQUE KEY uk_feedback_tag (feedback_id, tag_id),
+            INDEX idx_feedback_id (feedback_id),
+            INDEX idx_tag_id (tag_id)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='鱼塘反馈标签关联表';
+    </update>
+
+    <!-- 27. Seed default pond tags -->
+    <insert id="insertDefaultPondTags">
+        INSERT INTO pond_tag (id, name, color) VALUES
+        (1, 'UI', '#ec4899'),
+        (2, '后台', '#3b82f6'),
+        (3, '性能', '#10b981'),
+        (4, '恋爱空间', '#f43f5e'),
+        (5, '首页动画', '#8b5cf6')
+        ON DUPLICATE KEY UPDATE name=name;
+    </insert>
+
+    <!-- 28. Seed default pond feedbacks -->
+    <insert id="insertDefaultPondFeedbacks">
+        INSERT INTO pond_feedback (id, nickname, avatar, email, website, content, source, category, status, is_public, is_pinned, is_featured, is_anonymous, like_count, reply_count, view_count, adopted, adopted_note, adopted_at, ip, sort_order) VALUES
+        (1, '小橘子', 'orange', 'orange@example.com', 'https://orange.dev', '哇，这个私人数字档案馆的页面设计太棒了！特别是背景中那种水彩质感的心情流体渲染，配上 GSAP 的阻尼 3D 偏转效果，简直把细节控的审美拿捏得死死的！加油博主！', 'website', 'praise', 'approved', 1, 1, 1, 0, 15, 1, 120, 0, NULL, NULL, '127.0.0.1', 10),
+        (2, '代码深海', 'blue', 'deepcode@example.com', '', '强烈建议在管理端增加快速切换主题颜色的控制台，或者是允许一键更换视频和图片背景。每次想更换背景都要改代码有点麻烦，如果能直接在后台上传更换就更酷了！', 'website', 'suggestion', 'done', 1, 0, 0, 0, 8, 1, 80, 1, '已在系统配置后台成功接入了“自定义外观背景”、“配置背景视频/图片壁纸”的功能。您现在可以直接在“系统配置”里上传或选择照片墙里的图片作为全站背景啦！', '2026-06-26 12:00:00', '127.0.0.1', 5)
+        ON DUPLICATE KEY UPDATE id=id;
+    </insert>
+
+    <!-- 29. Seed default pond replies -->
+    <insert id="insertDefaultPondReplies">
+        INSERT INTO pond_feedback_reply (id, feedback_id, parent_id, nickname, avatar, content, is_admin, is_public, ip, deleted) VALUES
+        (1, 1, NULL, 'RRTiamo (博主)', '/life-assets/avatar.jpg', '谢谢你的喜欢！写前端最开心的就是能用代码把心里的想法“物理显化”出来。流体背景和 3D 卡片确实调了很久，能被你注意到这些细节真的非常欣慰！', 1, 1, '127.0.0.1', 0),
+        (2, 2, NULL, 'RRTiamo (博主)', '/life-assets/avatar.jpg', '这个改进点提得太及时了！最近重构了系统配置页面，已经把外观配置、背景切换和视频链接动态绑定的模块都完成了，目前前台已支持一键实时换肤和背景视频渲染，欢迎测试！', 1, 1, '127.0.0.1', 0)
+        ON DUPLICATE KEY UPDATE id=id;
+    </insert>
+
+    <!-- 30. Seed default feedback tag associations -->
+    <insert id="insertDefaultPondFeedbackTags">
+        INSERT INTO pond_feedback_tag (id, feedback_id, tag_id) VALUES
+        (1, 1, 1),
+        (2, 2, 2)
+        ON DUPLICATE KEY UPDATE id=id;
+    </insert>
+
+    <!-- 31. Create pond_feedback_type table -->
+    <update id="createPondFeedbackTypeTable">
+        CREATE TABLE IF NOT EXISTS pond_feedback_type (
+            id BIGINT PRIMARY KEY AUTO_INCREMENT COMMENT '主键ID',
+            value VARCHAR(30) NOT NULL COMMENT '类型值',
+            label VARCHAR(50) NOT NULL COMMENT '类型名称',
+            icon VARCHAR(100) DEFAULT NULL COMMENT '图标样式',
+            color VARCHAR(50) DEFAULT NULL COMMENT '展示配色',
+            sort_order INT NOT NULL DEFAULT 0 COMMENT '排序顺序',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+            updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '更新时间',
+            UNIQUE KEY uk_value (value)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci COMMENT='鱼塘反馈类型表';
+    </update>
+
+    <!-- 32. Seed default pond feedback types -->
+    <insert id="insertDefaultPondFeedbackTypes">
+        INSERT INTO pond_feedback_type (id, value, label, icon, color, sort_order) VALUES
+        (1, 'comment', '普通讨论', 'i-mdi-comment-text-outline', 'sky', 1),
+        (2, 'suggestion', '改进建议', 'i-mdi-lightbulb-outline', 'emerald', 2),
+        (3, 'bug', 'Bug反馈', 'i-mdi-bug-outline', 'rose', 3),
+        (4, 'praise', '夸夸作者', 'i-mdi-heart-outline', 'pink', 4),
+        (5, 'idea', '灵感火花', 'i-mdi-flash-outline', 'amber', 5),
+        (6, 'complaint', '吐槽倾听', 'i-mdi-chat-processing-outline', 'stone', 6)
+        ON DUPLICATE KEY UPDATE label=label, icon=icon, color=color, sort_order=sort_order;
+    </insert>
+    <!-- 33. Create friend_link table -->
+    <update id="createFriendLinkTable">
+        CREATE TABLE IF NOT EXISTS friend_link (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            title VARCHAR(100) NOT NULL,
+            url VARCHAR(255) NOT NULL,
+            logo VARCHAR(255),
+            description VARCHAR(255),
+            category VARCHAR(50) DEFAULT '小伙伴',
+            sort_order INT DEFAULT 0,
+            visibility VARCHAR(20) DEFAULT 'public',
+            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        );
+    </update>
+
+    <!-- 34. Seed default friend links -->
+    <insert id="insertDefaultFriendLinks">
+        INSERT INTO friend_link (id, title, url, logo, description, category, sort_order, visibility) VALUES
+        (1, 'RRTiamo', 'https://github.com/RRTiamo', 'https://avatars.githubusercontent.com/u/123456?v=4', '本站博主，喜欢代码与胶片。', '博主', 1, 'public'),
+        (2, 'Google', 'https://google.com', 'https://www.google.com/favicon.ico', '谷歌搜索。', '推荐工具', 2, 'public')
+        ON DUPLICATE KEY UPDATE title=title;
+    </insert>
+
+    <!-- 35. Upgrade love_time_capsule table to add bypass_code and prompt -->
+    <update id="upgradeLoveTimeCapsuleTableBypassCodeAndPrompt">
+        ALTER TABLE love_time_capsule ADD COLUMN bypass_code VARCHAR(100), ADD COLUMN prompt TEXT;
+    </update>
+
+    <!-- 36. Create time_letter table -->
+    <update id="createTimeLetterTable">
+        CREATE TABLE IF NOT EXISTS time_letter (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            title VARCHAR(255) NOT NULL,
+            target_date VARCHAR(50) NOT NULL,
+            bypass_code VARCHAR(100),
+            prompt TEXT,
+            content TEXT,
+            images TEXT,
+            create_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+            update_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+        );
+    </update>
+
+    <update id="upgradeTimeLetterTableImages">
+        ALTER TABLE time_letter ADD COLUMN images TEXT;
+    </update>
+</mapper>

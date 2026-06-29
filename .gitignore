@@ -1,0 +1,14 @@
+target/
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+uploads/*.png
+uploads/*.jpg
+uploads/*.jpeg
+uploads/*.mp3
+# 如果需要保留 uploads 里的默认文件，可以不写 uploads 忽略。但通常 uploads 是用户上传的数据。
+# 刚才我们看到 `server/uploads/` 目录里面有一些图片，比如：
+# server/uploads/1782694618393_051cf6d3.png
+# 看起来这些是必须的附件或测试数据。我们暂时不忽略 uploads 目录，仅仅忽略 target/ 和 IDE 文件。

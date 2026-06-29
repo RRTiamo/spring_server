@@ -1,0 +1,425 @@
+{
+  "articles": [
+    {
+      "slug": "config-guide",
+      "title": "系统存储与图床配置指南",
+      "summary": "如何配置本地存储、MinIO 以及七牛云 Kodo 图床，实现博客媒体文件的高速渲染与稳定存放。本文为博主占位指南，内容可在此处或后台文章管理中自由编辑修改。",
+      "content": "### 系统存储与图床配置指南\n\n欢迎来到您的个人博客「生活档案馆」！为了让您的图片、封面图和日记照片能够快速稳定地渲染，系统支持了三种存储引擎。您可以在后台的「系统配置」中进行动态切换：\n\n#### 1. 本地服务器磁盘存储 (Local)\n- **说明**：无需任何额外配置，上传的文件将直接存放在后端服务器所在磁盘的 `uploads/` 目录中。\n- **适用场景**：本地开发、轻量化个人部署、服务器宽带充裕。\n- **注意**：如果您的前后台分离部署在不同的物理服务器上，可能需要配置反向代理来保证前台可以访问到服务端口上的 uploads 图片。\n\n#### 2. MinIO 私有化对象存储\n- **说明**：自建的 S3 兼容对象存储服务。在配置时，需要填入 Endpoint（服务访问端点）、AccessKey/SecretKey 和 BucketName。\n- **注意**：您在 MinIO 中创建的存储空间桶（Bucket），其 Access Policy 必须手动设置为 **Read-Only** 或 **Public**。否则，由于前端渲染图片时无法带上鉴权签名，会导致图片裂图、加载失败（HTTP 403 Access Denied）。\n\n#### 3. 七牛云 Kodo 图床\n- **说明**：国内老牌的高速对象存储服务，带有出色的 CDN 加速域名。\n- **适用场景**：公网正式线上环境，对图片加载速度有较高要求。\n- **参数说明**：\n  - **Access Key / Secret Key**：在七牛云个人中心的「密钥管理」中获取。\n  - **Bucket Name**：您在七牛云创建的存储空间桶名。\n  - **加速访问域名**：必须以 `http://` 或 `https://` 开头，并且以 `/` 结尾。例如 `http://cdn.yourdomain.com/`，以便系统正确拼接出绝对 CDN URL。\n\n---\n*博主注：本指南文章仅用于占位，您可以在后台的「文章管理」中直接搜索并编辑本文，撰写属于您的存储配置或系统运维手记。*",
+      "categoryId": 7,
+      "mood": "thoughtful",
+      "tags": "指南,图床,配置",
+      "cover": "http://localhost:8080/api/assets/writing-camera.png",
+      "author": "admin",
+      "visibility": "public",
+      "views": 1
+    },
+    {
+      "slug": "tokyo-rainy-night",
+      "title": "某一天的东京雨夜",
+      "summary": "东京的雨在晚上八点开始下大。新宿街头的霓虹被水汽模糊成一团团暖色调的色块，我们在一家窄小的黑胶唱片店里避雨。",
+      "content": "这是我们在东京的第五天。\n雨在晚上八点毫无预兆地开始下大。新宿街头的霓虹灯在湿滑的柏油路面上折射出绚烂而模糊的影，行人们行色匆匆，而我们在一把透明雨伞下，走进了那家窄小、隐秘的黑胶唱片店。\n\n狭窄的木质楼梯散发着陈旧黑胶与纸张的气味。店里正在播放一首落寞的爵士乐，萨克斯的声线在雨声的背景里被拉得很长。\n\n你站在爵士专区前，手指轻轻掠过一张张褪色的唱片封套。那一刻，暖黄色的灯光洒在你的侧脸上，雨水顺着你的发梢滴落在领口。那一幕，像极了某部王家卫电影里的定格分镜。\n\n“听这个，”你指着一张 1970 年代的 Bill Evans。\n\n那一晚，我们在雨中走了很久，皮鞋被积水浸透，但手心一直温热。我们决定用文字记录这一刻，不为向谁展示，只作为私人档案馆里的一枚微小切片。",
+      "categoryId": 3,
+      "mood": "quiet",
+      "tags": "旅行,东京,雨夜",
+      "cover": "http://localhost:8080/api/assets/writing-tokyo.png",
+      "author": "admin",
+      "visibility": "private",
+      "views": 124
+    },
+    {
+      "slug": "analog-photography-thoughts",
+      "title": "银盐的温度：关于胶片与时间的低语",
+      "summary": "为什么在数码像素高达一亿的今天，我们依然着迷于 36 张快门限制的银盐胶片？也许我们迷恋的并不是色彩，而是等待的焦灼与容错的残缺。",
+      "content": "每当我拉下 Leica M6 的快门扳手，听到那声清脆、干脆的“咔哒”，我都觉得自己在物理意义上挽留了时间。\n\n在数码时代，拍照成了近乎零成本的即时满足。一秒钟连拍十张，再用算法抹去瑕疵。然而，银盐胶片是残缺的。它只有 36 次机会，每一次按下快门都意味着一次无法撤解决。你必须等待，在暗房里，在显影液的化学反应中，看着影像如幽灵般缓缓浮现。\n\n这种等待带有有一种几乎带有仪式感的焦灼。\n\n那些噪点、轻微的漏光、对焦失误的模糊，反倒成了时间的真实刻痕。数码相机记录的是信息，而胶片留住的是氛围与情绪。每一颗银盐颗粒，都是光线在特定那一秒与感光乳剂物理碰撞的遗迹。\n\n所以，我依然随身携带相机。不为了创作多么宏大的视觉史诗，只为了在这座容易遗忘的城市里，留下一点带有物理温度的私人印记。",
+      "categoryId": 7,
+      "mood": "thoughtful",
+      "tags": "摄影,胶片,思考",
+      "cover": "http://localhost:8080/api/assets/writing-camera.png",
+      "author": "admin",
+      "visibility": "public",
+      "views": 89
+    },
+    {
+      "slug": "coffee-shop-notebook",
+      "title": "在转角的咖啡馆，观察第 103 个路人",
+      "summary": "午后三点，光线穿过有些斑驳的落地窗。我坐在常去的角落，本子里记录着街道上走过的行人和他们微不足道的瞬间。",
+      "content": "雨后初晴的下午，空气里有一股潮湿的泥土气味。\n\n我坐在街角那家已经开了十年的咖啡馆里。落地窗的边框油漆有些脱落，玻璃上还有上一场雨留下的水渍。阳光以三十度角斜射进来，把我的咖啡杯影子拉得极长。\n\n我翻开棕色皮质的数字手账，开始记录窗外的行人们：\n\n- **第 12 位路人**：一位穿着深灰色粗花呢大衣的老人，手里提着一袋法棍面包，走得很慢，每隔几步就会抬头看看天。\n- **第 45 位路人**：一个背着大提琴包的年轻女孩，脚步飞快，耳机线在风中晃荡。他在红绿灯前停下，轻轻用脚尖打着拍子。\n- **第 103 位路人**：一个穿着黄色雨衣的小男孩，固执地踩着人行道上的积水，旁边打着黑伞的母亲在无奈地叹气。\n\n写下这些无意义的细节让我感到宁静。\n\n这世界每天都在发生各种宏大而刺耳的叙事，但在咖啡馆的两个小时里，只有光线的移动、咖啡机的鸣响和这 103 个路人的生活轨迹。这些微小的碎片拼凑起来，就是我所理解的真实生活。",
+      "categoryId": 8,
+      "mood": "observant",
+      "tags": "日常,观察,咖啡馆",
+      "cover": "http://localhost:8080/api/assets/writing-coffee.png",
+      "author": "admin",
+      "visibility": "public",
+      "views": 103
+    },
+    {
+      "slug": "museum-of-love-memories",
+      "title": "时间的标本：美术馆里的午后漫步",
+      "summary": "那些悬挂在展厅墙壁上的画布，经历了数十年的光阴。而我们走过它们身旁时，手掌相触的温度，也在这静止的空间里成为一种永恒的标本。",
+      "content": "美术馆里总是出奇地安静。\n\n高挑的展厅天花板将脚步声放大，我们在几幅巨大的表现主义画作前停下。光线从顶部的天窗均匀地洒下，尘埃在光柱中缓缓起伏。\n\n你指着一幅用大块橘黄色 and 深绿色拼接的画说：“这很像我们那天在山顶看到的黄昏。”\n\n那一刻，周围的人声和光影似乎都退去了。我悄悄握住你的手。画布上的油彩已经干涸了半个世纪，但我们此时的相视一笑，却是最新鲜的显影。我们用这种方式，在时间的流逝中，建立起一座属于两个人的、私密的美术馆。",
+      "categoryId": 3,
+      "mood": "inspired",
+      "tags": "艺术,美术馆,温情",
+      "cover": "http://localhost:8080/api/assets/love-museum.png",
+      "author": "admin",
+      "visibility": "public",
+      "views": 76
+    },
+    {
+      "slug": "amap-guide",
+      "title": "高德地图服务 API 配置指南",
+      "summary": "详细讲解如何在生活档案馆博客系统中配置高德地图服务，以支持恋爱足迹与影像足迹页面的定位选点与逆地理编码功能。",
+      "content": "### 高德地图服务 API 配置指南\n\n欢迎使用「生活档案馆」！为了在前台和后台启用**恋爱足迹定位**、**影像足迹地图**以及根据经纬度反查具体地名的功能，系统集成了高德地图（AMap）服务 API。以下是详细配置步骤：\n\n#### 1. 注册高德开放平台账号\n- 访问 [高德开放平台官网](https://lbs.amap.com/) 并注册/登录您的账号。\n- 完成实名认证（个人认证即可，通常即时通过）。\n- 进入控制台，点击左侧菜单的「应用管理」 -> 「我的应用」，并点击右上角的「创建新应用」。选择应用类型（如：门户网站/博客），为应用命名并完成创建。\n\n#### 2. 添加 Key 并获取凭证\n- 在刚才创建的应用卡片右侧，点击「添加」按钮。\n- 填写 Key 的名称（例如：生活档案馆-Web端）。\n- 服务平台务必选择：**Web端 (JS API)**。\n- 阅读并勾选同意服务协议，点击提交。提交后，您将获得两个非常关键的字段：\n  1. **Key**（即 Web端 API Key）\n  2. **安全密钥** (SecurityJsCode)\n\n#### 3. 将凭证配置到管理后台\n- 登录您的博客管理后台，前往「系统配置」 -> 「地图服务 (AMap)」。\n- 将获取到的 **Key** 和 **安全密钥** 填入对应的输入框中，并点击「保存地图配置」。\n- **数据安全保障**：保存时，后台将在前端对密钥进行加密混淆后上传数据库，且在拉取展示时会以掩码（●）的形式呈现，有效防止您的密钥在传输和管理界面中被明文泄露或盗刷。\n\n#### 4. 验证服务是否正常运行\n- **照片墙管理**：进入「照片墙管理」，点击一张照片的「编辑经纬度/坐标」，应该能够正常加载地图，并支持点击选点或者通过地名搜索定位。\n- **恋爱记录管理**：进入「恋爱记录管理」 -> 「发布新记录」，输入发生地点时，系统将通过高德接口自动获取具体地名，同时可以在地图上显示位置图标。",
+      "categoryId": 7,
+      "mood": "thoughtful",
+      "tags": "指南,地图,配置",
+      "cover": "http://localhost:8080/api/assets/writing-camera.png",
+      "author": "admin",
+      "visibility": "public",
+      "views": 1
+    },
+    {
+      "slug": "database-guide",
+      "title": "系统数据库连接与配置指南",
+      "summary": "介绍生活档案馆博客系统的关系型数据库配置。教您如何在后台管理中测试并修改 PostgreSQL 数据库连接属性，并了解安全修改的注意事项。",
+      "content": "### 系统数据库连接与配置指南\n\n「生活档案馆」博客系统采用了目前最成熟的开源关系型数据库 **PostgreSQL** 来存放您的全部文章数据、分类层级、恋爱日记、照片参数和系统全局配置。以下是关于数据库连接与日常维护的相关配置指南：\n\n#### 1. 默认连接配置 (Server 配置文件)\n- 在后端服务的 `server/src/main/resources/application.yml` 配置文件中，您可以找到系统底层的数据源初始连接设定：\n  - `url`: `jdbc:postgresql://localhost:5432/my_house` （默认端口为 5432，库名为 `my_house`）\n  - `username` & `password`: 数据库的登录角色及密码。\n- 当后端服务首次启动时，MyBatis XML 将自动校验表结构，若表不存在则自动执行建表 DDL 并同步加载 `seeds.json` 里的全部预设数据。您不需要手动执行任何 SQL 脚本。\n\n#### 2. 在后台动态更新数据库连接\n- 当您的数据库服务迁移，或者修改了用户名和密码时，您无需手动修改配置文件并重启后端。可以直接在后台的「系统配置」 -> 「数据库配置 (Database)」中直接更新配置：\n  - **主机名称 & 端口**：指向新数据库的 IP 地址和暴露的端口。\n  - **数据库库名**：PostgreSQL 实例下的具体逻辑数据库名。\n  - **用户名 & 密码**：具备该库读写及 DDL 权限的账号凭证。\n- 填写完毕后，建议先点击**「测试并更新数据库连接」**。系统将尝试使用新填写的属性建立物理连接。若连接测试成功，配置将当即写入并应用，避免了重启的烦恼。\n\n#### 3. ⚠️ 风险与注意事项\n- **谨慎变更**：如果填写的连接信息有误（如主机名填错、密码失效等），将导致后端服务在尝试重新连接时抛出连接异常，甚至引起后台管理系统当即与服务断连。\n- **定期备份**：由于这是个人生活的数字归档，强烈建议您在进行任何底层数据库迁移前，使用 `pg_dump` 或者在后台仪表盘执行数据快照，确保数据万无一失。\n- **数据传输安全**：管理后台中的数据库修改请求受到 `Sa-Token` 会话权限校验保护，非系统管理员无法调用，且传输过程中数据库密码会采用加密方式传递，保障后端安全。",
+      "categoryId": 7,
+      "mood": "thoughtful",
+      "tags": "指南,数据库,配置",
+      "cover": "http://localhost:8080/api/assets/writing-camera.png",
+      "author": "admin",
+      "visibility": "public",
+      "views": 1
+    }
+  ],
+  "loveEntries": [
+    {
+      "slug": "anniversary-3years",
+      "title": "三周年：从日落到星空",
+      "date": "2026-05-20T18:00:00",
+      "location": "阿那亚 · 黄金海岸",
+      "mood": "romantic",
+      "visibility": "public",
+      "cover": "http://localhost:8080/api/assets/love-anniversary.png",
+      "content": "海浪冲刷着沙滩，我们在阿那亚的孤独图书馆旁坐了很久。从天色微红一直坐到繁星点点，风很大，但因为你靠在身旁，一切都显得无比安详。谢谢你陪我走过的第三个四季。",
+      "longitude": 119.866068,
+      "latitude": 39.734289
+    },
+    {
+      "slug": "first-cooking-disaster",
+      "title": "厨房里的“灾难”与大笑",
+      "date": "2026-02-14T19:30:00",
+      "location": "我们的出租屋",
+      "mood": "playful",
+      "visibility": "private",
+      "cover": "http://localhost:8080/api/assets/love-cooking.png",
+      "content": "本来计划做一顿法式红酒炖牛肉，结果因为聊天太投入，红酒收汁过头，牛肉有些焦糊，烟雾报警器还响了起来。我们手忙脚乱地挥动抹布散热，最后只能叫了外卖披萨。但那晚我们开了一瓶好酒，坐在地板上笑了整整一个通宵。",
+      "longitude": 121.4737,
+      "latitude": 31.2304
+    },
+    {
+      "slug": "rainy-day-museum",
+      "title": "美术馆的无声漫步",
+      "date": "2025-11-18T14:00:00",
+      "location": "西岸美术馆",
+      "mood": "peaceful",
+      "visibility": "hidden",
+      "cover": "http://localhost:8080/api/assets/love-museum.png",
+      "content": "窗外是阴冷潮湿的上海秋雨，展厅内是巨大而沉静的抽象画作。我们没有太多言语，只是安静地并肩走过一个又一个展厅。有时候，爱情不需要轰轰烈烈的对白，只要在沉默的艺术品前，余光里全是你，就足够温暖。",
+      "longitude": 121.45524,
+      "latitude": 31.18123
+    }
+  ],
+  "galleryPhotos": [
+    {
+      "slug": "sidewalk-night",
+      "title": "深夜霓虹下的人行道",
+      "date": "2026-06-18T22:00:00",
+      "camera": "Contax T2",
+      "lens": "Sonnar 38mm f/2.8",
+      "filmStock": "Fujifilm Superia 400",
+      "settings": "f/2.8, 1/30s",
+      "location": "City Sidewalk, Night",
+      "src": "http://localhost:8080/api/assets/【哲风壁纸】人行道-城市-夜晚.png",
+      "longitude": 121.4883,
+      "latitude": 31.2369,
+      "description": "城市的霓虹反射在微湿的人行道上。路灯把行人的影子拉得很长。深邃的蓝色调中透着都市 of 的孤独感。",
+      "type": "image"
+    },
+    {
+      "slug": "anime-cartoon",
+      "title": "卡通少女的午后遐思",
+      "date": "2026-05-24T15:00:00",
+      "camera": "Digital Art Studio",
+      "lens": "Custom Brush",
+      "filmStock": "RGB Digital",
+      "settings": "300 DPI, sRGB",
+      "location": "Dreamy Studio",
+      "src": "http://localhost:8080/api/assets/【哲风壁纸】二次元-卡通.png",
+      "description": "柔和明亮的色彩描绘出一位少女静静凝视前方的状态，洋溢着二次元独有的手绘艺术风情与空气感。",
+      "type": "image"
+    },
+    {
+      "slug": "earth-stratosphere",
+      "title": "仰望平流层：地球边缘",
+      "date": "2026-04-12T10:00:00",
+      "camera": "Hasselblad 503CX",
+      "lens": "Distagon 40mm f/4",
+      "filmStock": "Kodak Ektar 100",
+      "settings": "f/11, 1/500s",
+      "location": "Above the Clouds",
+      "src": "http://localhost:8080/api/assets/【哲风壁纸】云层-地球-大气层.png",
+      "description": "从高空俯瞰地球，淡蓝的大气层边缘与厚重的云海重叠，形成了一种无声的壮丽视角。",
+      "type": "image"
+    },
+    {
+      "slug": "mountain-pavilion",
+      "title": "孤山亭子与励志格言",
+      "date": "2026-03-05T08:30:00",
+      "camera": "Canon F-1",
+      "lens": "FD 50mm f/1.4",
+      "filmStock": "Kodak Portra 160",
+      "settings": "f/5.6, 1/125s",
+      "location": "Mountain Summit",
+      "src": "http://localhost:8080/api/assets/【哲风壁纸】亭子-励志文案-山石.png",
+      "longitude": 118.8443,
+      "latitude": 32.0621,
+      "description": "立于山巅乱石之中的古典凉亭，旁侧印刻着励志文字，在破晓的薄雾中显示出坚毅的物理哲学意味。",
+      "type": "image"
+    },
+    {
+      "slug": "rabbit-sunset",
+      "title": "公路旁日落时分的小兔",
+      "date": "2026-02-14T17:45:00",
+      "camera": "Leica M6",
+      "lens": "Elmarit 90mm f/2.8",
+      "filmStock": "Kodak Gold 200",
+      "settings": "f/4.0, 1/250s",
+      "location": "Highway Margins",
+      "src": "http://localhost:8080/api/assets/【哲风壁纸】兔子-公路-日落.png",
+      "longitude": 120.1551,
+      "latitude": 30.2741,
+      "description": "夕阳将公路渲染成温暖的金黄色，一只小兔在路边草丛里探出头。金色的逆光将兔毛边缘照亮成光晕。",
+      "type": "image"
+    },
+    {
+      "slug": "anime-boy",
+      "title": "侧影：风中伫立的少年",
+      "date": "2026-01-20T14:00:00",
+      "camera": "Hand-painted Sketch",
+      "lens": "Ink Pen & Pencil",
+      "filmStock": "Canson Paper",
+      "settings": "High Contrast",
+      "location": "Retro Atelier",
+      "src": "http://localhost:8080/api/assets/【哲风壁纸】二次元-少年-帅.png",
+      "description": "简洁高对比度的铅笔勾勒线条，定格少年被微风拂过的一瞬间，呈现纯粹的日系极简画风。",
+      "type": "image"
+    },
+    {
+      "slug": "sky-silhouette",
+      "title": "日暮天际线与孤独剪影",
+      "date": "2025-12-15T17:10:00",
+      "camera": "Contax T2",
+      "lens": "Sonnar 38mm f/2.8",
+      "filmStock": "Kodak Ektar 100",
+      "settings": "f/8.0, 1/125s",
+      "location": "Wasteland, Sunset",
+      "src": "http://localhost:8080/api/assets/【哲风壁纸】剪影-壁纸-天空.png",
+      "description": "强烈的背光让地表景物化为安静剪影。天空中残存的晚霞铺开蓝紫与橙红的色带。",
+      "type": "image"
+    },
+    {
+      "slug": "handdrawn-girl",
+      "title": "发丝飞扬的手绘微写",
+      "date": "2025-11-08T20:00:00",
+      "camera": "Digital Art Studio",
+      "lens": "Fine Pen Preset",
+      "filmStock": "Monochrome Canvas",
+      "settings": "Ultra High Res",
+      "location": "Imagination Void",
+      "src": "http://localhost:8080/api/assets/【哲风壁纸】发丝-手绘少女.png",
+      "description": "极尽细腻的线条绘制出飞扬的发丝。少女的目光中充满迷茫与微光，是情绪主义插画的精品之作。",
+      "type": "image"
+    },
+    {
+      "slug": "flower-wall",
+      "title": "围墙白花：夜空与晨曦交融",
+      "date": "2025-10-14T05:30:00",
+      "camera": "Hasselblad 503CX",
+      "lens": "Planar 80mm f/2.8",
+      "filmStock": "Fujifilm Velvia 50",
+      "settings": "f/4.0, 1/60s",
+      "location": "Garden Wall",
+      "src": "http://localhost:8080/api/assets/【哲风壁纸】围墙白花-夜空-晨曦.png",
+      "description": "在夜幕尚未退去、晨曦初现的极佳时段，白色的藤蔓小花在深邃天空背景前静静绽放，富有诗意意味。",
+      "type": "image"
+    },
+    {
+      "slug": "nice-night",
+      "title": "幽静蓝色森林之夜",
+      "date": "2025-09-02T23:00:00",
+      "camera": "Canon F-1",
+      "lens": "FD 28mm f/2.8",
+      "filmStock": "Kodak Portra 800",
+      "settings": "f/2.8, 1/15s",
+      "location": "Deep Forest",
+      "src": "http://localhost:8080/api/assets/【哲风壁纸】图片-夜晚-好看.png",
+      "description": "繁星照耀下的静谧林地。冷色调的蓝雾在树干之间弥漫，这是一场逃离现实的夏夜好梦。",
+      "type": "image"
+    },
+    {
+      "slug": "spruce-snow",
+      "title": "云杉林与飘落的大雪",
+      "date": "2026-01-05T09:00:00",
+      "camera": "RED V-Raptor",
+      "lens": "Cine Lens 50mm",
+      "filmStock": "8K Digital Video",
+      "settings": "24 fps, shutter 180°",
+      "location": "Spruce Forest",
+      "src": "http://localhost:8080/api/assets/【哲风壁纸】mc-下雪-云杉树.mp4",
+      "description": "三维像素风的云杉林下，鹅毛大雪静静飘落，营造出极度催眠与安详的冬日雪景意境。",
+      "type": "video"
+    },
+    {
+      "slug": "anime-girl-video",
+      "title": "月色窗边的动漫女孩",
+      "date": "2026-03-20T21:30:00",
+      "camera": "Animate Presets",
+      "lens": "Digital Camera",
+      "filmStock": "MP4 Video stream",
+      "settings": "60 fps, Full HD",
+      "location": "Bedroom Window",
+      "src": "http://localhost:8080/api/assets/【哲风壁纸】二次元-动漫女孩.mp4",
+      "description": "月光透过窗帘洒进房间。女孩安静地靠在床边，微风轻轻掀起发梢。这是一个适合白日梦的动态切片。",
+      "type": "video"
+    },
+    {
+      "slug": "island-branches",
+      "title": "海岛树梢与微风",
+      "date": "2025-08-20T14:00:00",
+      "camera": "Sony FX3",
+      "lens": "24-70mm GM II",
+      "filmStock": "S-Log3 Video",
+      "settings": "120 fps Slow Motion",
+      "location": "Tropical Island",
+      "src": "http://localhost:8080/api/assets/【哲风壁纸】户外-树枝-海岛.mp4",
+      "description": "热带海岛海岸线上，被海风摇曳的椰子树枝和绿叶，背景是波光粼粼的蔚蓝海面。",
+      "type": "video"
+    },
+    {
+      "slug": "sakura-fall",
+      "title": "古风庭院与樱花落雨",
+      "date": "2026-04-18T15:00:00",
+      "camera": "RED V-Raptor",
+      "lens": "Cine Lens 85mm",
+      "filmStock": "Ultra HD Raw",
+      "settings": "60 fps, f/1.8",
+      "location": "Kyoto Temple",
+      "src": "http://localhost:8080/api/assets/【哲风壁纸】樱花-樱花飘落.mp4",
+      "description": "古老的寺庙庭院中，满树樱花在微风中飞舞，化作一片片粉色的樱花雨，带有一种禅意与逝去之美。",
+      "type": "video"
+    }
+  ],
+  "loveBucketItems": [
+    {
+      "title": "一起去阿那亚看一次日出",
+      "completed": true,
+      "completedDate": "2026-05-21",
+      "cover": "http://localhost:8080/api/assets/love-anniversary.png",
+      "thoughts": "虽然海风很大，冻得清鼻涕直流，但是当第一缕阳光穿破云雾照在孤独图书馆上时，感觉一切等待都是值得的。",
+      "category": "travel"
+    },
+    {
+      "title": "共同拼完一幅1000片拼图",
+      "completed": false,
+      "category": "daily"
+    },
+    {
+      "title": "学会做一次完美的红酒炖牛肉",
+      "completed": false,
+      "category": "food"
+    },
+    {
+      "title": "一起坐一次热气球",
+      "completed": false,
+      "category": "adventure"
+    }
+  ],
+  "loveTimeCapsules": [
+    {
+      "title": "三周年写给未来的彼此",
+      "sender": "共同",
+      "receiver": "共同",
+      "writeDate": "2026-05-20",
+      "openDate": "2026-06-01",
+      "content": "亲爱的：不知道当你打开这封信时，我们是不是已经养了那只金毛？或者是已经搬进了有大阳台的房子？三年的时光飞快掠过，谢谢你给我的每一个拥抱和无条件的支持。未来的日子里，我们还要继续相爱，去往更远的地方！",
+      "bypassCode": "",
+      "prompt": "封存于三周年纪实，回望那些充满笑与泪的温暖日常。"
+    },
+    {
+      "title": "写给2028年的你",
+      "sender": "他",
+      "receiver": "她",
+      "writeDate": "2026-06-25",
+      "openDate": "2028-06-25",
+      "content": "宝贝，这是一封来自两年前的时光信件。此时的我在默默敲下这些字。希望到了 2028 年，你依然拥有如今天这般清澈温暖的笑容，而我，也依然紧紧牵着你的手。那时候，我们应该已经实现了一起去看冰岛极光的约定了吧？",
+      "bypassCode": "future2028",
+      "prompt": "致两年后的你：关于极光、星空与相伴的诺言。"
+    }
+  ],
+  "timeLetters": [
+    {
+      "title": "写给一年后的时光胶囊",
+      "targetDate": "2027-06-23T19:40:00",
+      "bypassCode": "future2027",
+      "prompt": "封存于「春风不解别离」建成时刻，关于明年今日的期许与秘密计划。",
+      "content": "写这封信的时候是 2026 年的夏日傍晚。我们刚刚构建好了「春风不解别离」这款诗意盎然的生活档案馆。这一年里，你有没有按照约定，带着那一卷 Hasselblad 彩色胶卷去冰岛的海边吹风？恋爱日记里的我们，是否依然在黄昏下大笑？希望你已经实现了年初写在小本子上的目标，不被繁杂的生活磨灭好奇心。祝好。"
+    },
+    {
+      "title": "寄往 2030 年的未来信札",
+      "targetDate": "2030-01-01T00:00:00",
+      "bypassCode": "future2030",
+      "prompt": "致四年后的自己：关于海边木屋、物理胶片与逻辑代码的最终抉择。",
+      "content": "2030 年 of Rrtiamo，你好。不知道收到这封信时，前端的技术又更迭到了第几代，你是否还在写着那些追求微动效的优美页面。你是否已经在大理或者某个南方的黄金海岸线，拥有了那一间面朝落日的海边小屋？希望无论时间如何流逝，你依然随身携带相机，依然对Bill Evans的黑胶着迷，依然爱着身边那个陪你走过漫长雨夜的人。请替我继续热爱生活。"
+    }
+  ],
+  "achievements": [
+    {
+      "title": "顺利发表第一篇 SCI 论文",
+      "description": "历时一年半的实验、修改与反复投稿，最终我们的成果成功刊登在 IEEE 顶尖期刊上。当收到 Accepted 邮件的那一刻，所有的深夜加班、无数杯咖啡以及改到崩溃的 LaTeX 代码，都化作了此刻的坦然与喜悦。感谢导师的指导，以及那个在无数个深夜依然坚持的自己。顺理成章，毕业无忧！",
+      "category": "milestone",
+      "level": "gold",
+      "achieveDate": "2026-05-18T10:00:00",
+      "cover": "/life-assets/achievement-sci.jpg",
+      "icon": "graduation"
+    },
+    {
+      "title": "拿到心仪大厂的架构师 Offer",
+      "description": "经历了四轮深度技术面试的硬核挑战，从底层源码分析到超大流量高并发架构设计。当 HR 电话拨通并报出 Offer 的那一刻，心里一块石头终于落了地。这是对我三年技术沉淀的最好肯定。新的航程即将开启，愿自己依然保持对技术的好奇心，写出更优雅、能抗住风浪的代码。",
+      "category": "milestone",
+      "level": "gold",
+      "achieveDate": "2026-06-15T15:30:00",
+      "cover": "/life-assets/achievement-offer.jpg",
+      "icon": "briefcase"
+    },
+    {
+      "title": "雨天里帮路人撑起一把伞",
+      "description": "下班时突然遭遇倾盆大雨，路旁站着一位没带伞、焦急等待的孩子。顺路带他到了地铁站口。看着他笑着对我鞠躬说谢谢，突然觉得这个阴冷的雨夜也变得无比温暖。善意是不需要成本的，它会在人与人之间默默流淌。",
+      "category": "daily",
+      "level": "bronze",
+      "achieveDate": "2026-06-20T18:45:00",
+      "cover": "",
+      "icon": "heart"
+    },
+    {
+      "title": "首次成功复刻外婆的“红酒炖牛肉”",
+      "description": "用两小时的小火慢炖，让红酒的醇香融入牛肉的每一丝纹理。尝到汤汁的一瞬间，眼泪差点掉下来——就是这个味道，童年时外婆做过的、能瞬间治愈一切疲惫的温暖滋味。我终于把这份记忆里的味道完整保存下来了。",
+      "category": "life",
+      "level": "silver",
+      "achieveDate": "2026-06-22T12:00:00",
+      "cover": "/life-assets/achievement-cooking.jpg",
+      "icon": "bowl"
+    }
+  ]
+}
+

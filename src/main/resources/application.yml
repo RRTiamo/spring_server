@@ -1,0 +1,67 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: my-house-server
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  
+  # MySQL Connection Configuration
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/my_house?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true&allowMultiQueries=true
+    username: root
+    password: root
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 15
+      idle-timeout: 30000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      initialization-fail-timeout: -1
+
+# MyBatis Plus Configuration
+mybatis-plus:
+  mapper-locations: classpath*:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true # camelCase to snake_case mapping
+  global-config:
+    db-config:
+      id-type: auto
+
+# Sa-Token Configuration
+sa-token:
+  # token name (written in Cookie or Request Header)
+  token-name: satoken
+  # token timeout in seconds (default 30 days, -1 represents permanent)
+  timeout: 2592000
+  # active timeout in seconds (force logout after inactivity)
+  active-timeout: -1
+  # allow concurrent login of the same account
+  is-concurrent: true
+  # share token for concurrent logins of the same account
+  is-share: true
+  # token style: uuid, simple-uuid, random-32, random-64, etc.
+  token-style: uuid
+  # output log
+  is-log: false
+
+# Upload Configuration (Support local folder and MinIO bucket)
+upload:
+  type: local # local or minio
+  minio:
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+    bucket-name: my-house
+
+# Volcengine Ark DeepSeek API Configuration
+deepseek:
+  api-key: "5b643b1e-77e5-4918-87d2-1386b679d0bc"
+  base-url: "https://ark.cn-beijing.volces.com/api/v3"
+  model-name: "deepseek-v3-2-251201"
