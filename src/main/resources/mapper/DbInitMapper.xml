@@ -97,6 +97,31 @@
         );
     </update>
 
+    <!-- Normalize URLs written by older local-only builds. Relative URLs work in dev and pro. -->
+    <update id="normalizeBlogAssetUrls">
+        UPDATE blog
+        SET cover = REPLACE(cover, 'http://localhost:8080/api/', '/api/')
+        WHERE cover LIKE 'http://localhost:8080/api/%'
+    </update>
+
+    <update id="normalizeLoveEntryAssetUrls">
+        UPDATE love_entry
+        SET cover = REPLACE(cover, 'http://localhost:8080/api/', '/api/')
+        WHERE cover LIKE 'http://localhost:8080/api/%'
+    </update>
+
+    <update id="normalizeGalleryAssetUrls">
+        UPDATE gallery_photo
+        SET src = REPLACE(src, 'http://localhost:8080/api/', '/api/')
+        WHERE src LIKE 'http://localhost:8080/api/%'
+    </update>
+
+    <update id="normalizeLoveBucketAssetUrls">
+        UPDATE love_bucket_item
+        SET cover = REPLACE(cover, 'http://localhost:8080/api/', '/api/')
+        WHERE cover LIKE 'http://localhost:8080/api/%'
+    </update>
+
     <!-- 7. Seeding default categories hierarchy -->
     <insert id="insertDefaultCategories">
         INSERT INTO category (id, name, slug, parent_id, icon) VALUES

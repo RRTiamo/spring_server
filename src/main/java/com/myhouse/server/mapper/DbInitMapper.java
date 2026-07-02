@@ -20,6 +20,10 @@ public interface DbInitMapper {
     void createLoveTimeCapsuleTable();
     void upgradeLoveEntryTableFootprintType();
     void upgradeGalleryPhotoTableFootprintType();
+    void normalizeBlogAssetUrls();
+    void normalizeLoveEntryAssetUrls();
+    void normalizeGalleryAssetUrls();
+    void normalizeLoveBucketAssetUrls();
     void createFootprintCategoryTable();
     void insertDefaultFootprintCategories();
     void createAchievementTable();
@@ -45,4 +49,3 @@ public interface DbInitMapper {
     void createTimeLetterTable();
     void upgradeTimeLetterTableImages();
 }
-

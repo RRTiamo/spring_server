@@ -230,6 +230,7 @@ public class MyBatisPlusConfig {
                     }
                 }
                 upgradeSchemaIfNeeded();
+                normalizeLegacyLocalAssetUrls();
                 syncMissingSeedData();
                 dbAvailable = true;
                 return;
@@ -280,6 +281,20 @@ public class MyBatisPlusConfig {
             dbAvailable = false;
             System.err.println("[Database Warning] Database initialization failed. Error: " + e.getMessage());
             e.printStackTrace();
+        }
+    }
+
+    private void normalizeLegacyLocalAssetUrls() {
+        try {
+            dbInitMapper.normalizeBlogAssetUrls();
+            dbInitMapper.normalizeLoveEntryAssetUrls();
+            dbInitMapper.normalizeGalleryAssetUrls();
+            if (checkTableExists("love_bucket_item")) {
+                dbInitMapper.normalizeLoveBucketAssetUrls();
+            }
+            System.out.println("[Database Upgrade] Legacy localhost asset URLs normalized.");
+        } catch (Exception e) {
+            System.err.println("[Database Warning] Normalize legacy asset URLs failed: " + e.getMessage());
         }
     }
  

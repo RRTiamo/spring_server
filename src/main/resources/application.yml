@@ -6,6 +6,8 @@ server:
 spring:
   application:
     name: my-house-server
+  profiles:
+    default: dev
   servlet:
     multipart:
       max-file-size: 50MB
@@ -14,9 +16,6 @@ spring:
   # MySQL Connection Configuration
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/my_house?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true&allowMultiQueries=true}
-    username: ${SPRING_DATASOURCE_USERNAME:root}
-    password: ${SPRING_DATASOURCE_PASSWORD:root}
     hikari:
       minimum-idle: 5
       maximum-pool-size: 15
@@ -56,9 +55,14 @@ upload:
   type: local # local or minio
   minio:
     endpoint: http://localhost:9000
-    access-key: ${MINIO_ACCESS_KEY:minioadmin}
-    secret-key: ${MINIO_SECRET_KEY:minioadmin}
+    access-key: ${MINIO_ACCESS_KEY:}
+    secret-key: ${MINIO_SECRET_KEY:}
     bucket-name: my-house
+
+app:
+  admin:
+    username: ${APP_ADMIN_USERNAME:admin}
+    password: ${APP_ADMIN_PASSWORD:}
 
 # Volcengine Ark DeepSeek API Configuration
 deepseek:

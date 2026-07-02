@@ -33,8 +33,30 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public SaResult handlerException(Exception e) {
+        if (isClientAbortException(e)) {
+            System.out.println("[Client Abort] 客户端中断了连接 (如切换页面、暂停或拖动视频进度条): " + e.getMessage());
+            return null;
+        }
         System.err.println("[Global Exception Handler] Caught runtime exception: " + e.getMessage());
         e.printStackTrace();
         return SaResult.error("系统运行异常: " + e.getMessage()).setCode(500);
+    }
+
+    /**
+     * 判断是否为客户端主动中断连接抛出的异常 (如 ClientAbortException / Connection reset by peer / Broken pipe)
+     */
+    private boolean isClientAbortException(Throwable e) {
+        if (e == null) {
+            return false;
+        }
+        String className = e.getClass().getName();
+        if ("org.apache.catalina.connector.ClientAbortException".equals(className)) {
+            return true;
+        }
+        String msg = e.getMessage();
+        if (msg != null && (msg.contains("Connection reset by peer") || msg.contains("Broken pipe"))) {
+            return true;
+        }
+        return isClientAbortException(e.getCause());
     }
 }
